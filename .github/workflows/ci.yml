@@ -94,6 +94,7 @@ jobs:
     needs: install-cross
     env:
       MATRIX_TARGET: ${{ matrix.target }}
+      MATRIX_CHANNEL: ${{ matrix.channel }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -104,7 +105,7 @@ jobs:
         with:
           release: false
           install: ${{ matrix.mingw_package }}
-      - run: ci/set_rust_version.bash ${{ matrix.channel }} ${MATRIX_TARGET}
+      - run: ci/set_rust_version.bash ${MATRIX_CHANNEL} ${MATRIX_TARGET}
         shell: bash
       - run: ci/test.bash cargo ${MATRIX_TARGET}
         shell: bash
@@ -133,12 +134,13 @@ jobs:
     needs: install-cross
     env:
       MATRIX_TARGET: ${{ matrix.target }}
+      MATRIX_CHANNEL: ${{ matrix.channel }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
           persist-credentials: false
-      - run: ci/set_rust_version.bash ${{ matrix.channel }} ${MATRIX_TARGET}
+      - run: ci/set_rust_version.bash ${MATRIX_CHANNEL} ${MATRIX_TARGET}
       - run: ci/test.bash cargo ${MATRIX_TARGET}
 
     strategy:
@@ -192,6 +194,7 @@ jobs:
     needs: install-cross
     env:
       MATRIX_TARGET: ${{ matrix.target }}
+      MATRIX_CHANNEL: ${{ matrix.channel }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -204,7 +207,7 @@ jobs:
           name: cross-linux-musl
           path: /tmp/
       - run: chmod +x /tmp/cross
-      - run: ci/set_rust_version.bash ${{ matrix.channel }} ${MATRIX_TARGET}
+      - run: ci/set_rust_version.bash ${MATRIX_CHANNEL} ${MATRIX_TARGET}
       - run: ci/test.bash /tmp/cross ${MATRIX_TARGET}
 
     strategy:
