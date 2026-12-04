@@ -173,6 +173,7 @@ jobs:
           cargo package --no-default-features --features zlib-ng-no-cmake-experimental-community-maintained
           cargo package --no-default-features --features zlib-ng
       - name: test packaging with release tool
+        # zizmor: ignore[use-trusted-publishing] This is a dry-run, the actual publishing does use Trusted Publishing.
         run: cargo run -p maint -- publish
 
   linux:
