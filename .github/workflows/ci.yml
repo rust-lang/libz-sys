@@ -92,6 +92,8 @@ jobs:
     # one of the install-cross jobs has started, so this makes sure all
     # artifacts are downloaded first.
     needs: install-cross
+    env:
+      MATRIX_TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -102,9 +104,9 @@ jobs:
         with:
           release: false
           install: ${{ matrix.mingw_package }}
-      - run: ci/set_rust_version.bash ${{ matrix.channel }} ${{ matrix.target }}
+      - run: ci/set_rust_version.bash ${{ matrix.channel }} ${MATRIX_TARGET}
         shell: bash
-      - run: ci/test.bash cargo ${{ matrix.target }}
+      - run: ci/test.bash cargo ${MATRIX_TARGET}
         shell: bash
 
     strategy:
@@ -129,13 +131,15 @@ jobs:
     runs-on: macos-latest
     # macOS isn't currently using this either, but see the note about Windows above.
     needs: install-cross
+    env:
+      MATRIX_TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
           persist-credentials: false
-      - run: ci/set_rust_version.bash ${{ matrix.channel }} ${{ matrix.target }}
-      - run: ci/test.bash cargo ${{ matrix.target }}
+      - run: ci/set_rust_version.bash ${{ matrix.channel }} ${MATRIX_TARGET}
+      - run: ci/test.bash cargo ${MATRIX_TARGET}
 
     strategy:
       fail-fast: false
@@ -186,6 +190,8 @@ jobs:
   linux:
     runs-on: ubuntu-latest
     needs: install-cross
+    env:
+      MATRIX_TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -198,8 +204,8 @@ jobs:
           name: cross-linux-musl
           path: /tmp/
       - run: chmod +x /tmp/cross
-      - run: ci/set_rust_version.bash ${{ matrix.channel }} ${{ matrix.target }}
-      - run: ci/test.bash /tmp/cross ${{ matrix.target }}
+      - run: ci/set_rust_version.bash ${{ matrix.channel }} ${MATRIX_TARGET}
+      - run: ci/test.bash /tmp/cross ${MATRIX_TARGET}
 
     strategy:
       fail-fast: false
