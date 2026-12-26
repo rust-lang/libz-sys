@@ -186,6 +186,12 @@ extern "C" {
         dictionary: *const Bytef,
         dictLength: uInt,
     ) -> c_int;
+    #[link_name = zng_prefix!(inflateGetDictionary)]
+    pub fn inflateGetDictionary(
+        strm: z_streamp,
+        dictionary: *mut Bytef,
+        dictLength: *mut uInt,
+    ) -> c_int;
     #[link_name = zng_prefix!(inflateSync)]
     pub fn inflateSync(strm: z_streamp) -> c_int;
     #[link_name = zng_prefix!(zlibCompileFlags)]
@@ -200,11 +206,6 @@ extern "C" {
     //     pub fn deflatePending(strm: z_streamp,
     //                           pending: *mut c_uint,
     //                           bits: *mut c_int) -> c_int;
-    //
-    // Addedin 1.2.7.1
-    //     pub fn inflateGetDictionary(strm: z_streamp,
-    //                                 dictionary: *mut Bytef,
-    //                                 dictLength: *mut uInt) -> c_int;
     //
     // Added in 1.2.3.5
     //     pub fn gzbuffer(file: gzFile, size: c_uint) -> c_int;
